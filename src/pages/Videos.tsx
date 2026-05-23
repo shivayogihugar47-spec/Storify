@@ -251,7 +251,8 @@ export default function Videos() {
       setUploading(true);
       setUploadProgress(0);
 
-      const storagePath = `videos/${user.id}/${Date.now()}_${file.name}`;
+      // RLS policy requires path to start with user.id
+      const storagePath = `${user.id}/videos/${Date.now()}_${file.name}`;
 
       try {
         // Upload file to storage
@@ -815,7 +816,7 @@ export default function Videos() {
 
       {/* Video Player Dialog */}
       <Dialog open={!!playingVideo} onOpenChange={(open) => !open && setPlayingVideo(null)}>
-        <DialogContent className="max-w-4xl">
+        <DialogContent className="max-w-4xl" aria-describedby={undefined}>
           <DialogHeader>
             <DialogTitle>{playingVideo?.title}</DialogTitle>
           </DialogHeader>
